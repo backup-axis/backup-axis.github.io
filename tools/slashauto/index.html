@@ -94,11 +94,6 @@
             border: 1px solid #2c2f33;
         }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #202225; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb { background: #5865f2; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #7289da; }
-
         .card-transition {
             transition: opacity 300ms ease-out, max-height 400ms ease-out, padding 300ms ease-out, margin 300ms ease-out;
             overflow: hidden;
@@ -193,8 +188,9 @@
         }
 
     </style>
+    <link rel="stylesheet" href="../tool-layout.css">
 </head>
-<body class="text-gray-200 p-4 md:p-8">
+<body class="text-gray-200 tool-page narrow-tool-layout has-floating-back">
 
     <div class="max-w-2xl mx-auto">
         <h1 class="text-2xl font-bold text-center mb-6 text-white card-load-animate" style="animation-delay: 0s;">Slash Command Automator</h1>

@@ -21,10 +21,6 @@
 <!----------------------------------------------------------------->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #202225; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb { background: #5865f2; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #7289da; }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       font-family: 'Inter', sans-serif;
@@ -32,7 +28,6 @@
       color:#fff;
       margin:0; padding:0;
       display:flex; justify-content:center; align-items:center;
-      height:100vh;
       user-select: none;
       -webkit-user-select: none;
       -ms-user-select: none;
@@ -45,9 +40,6 @@
       box-shadow:0 15px 35px rgba(0,0,0,.5);
       width:100%; max-width:600px;
       animation:fadeIn .8s ease;
-      overflow-y:auto; /* 横スクロールバーを消すためoverflow-xはhidden */
-      overflow-x:hidden;
-      max-height:95vh;
     }
     @keyframes fadeIn {
       from { opacity:0; transform:translateY(20px); }
@@ -326,8 +318,9 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../tool-layout.css">
 </head>
-<body>
+<body class="tool-page single-card has-floating-back">
   <div class="card">
     <h2>グループツール</h2>
     <label for="token">TOKEN</label>

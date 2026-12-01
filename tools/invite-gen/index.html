@@ -20,7 +20,6 @@
   <meta property="og:image"       content="" />
 <!----------------------------------------------------------------->
   <style>
-    html { overflow-y: scroll; scrollbar-gutter: stable both-edges; }
     :root {
       --ink: #202b3b;
       --muted: #667386;
@@ -108,7 +107,7 @@
     .workspace-side { display: flex; min-width: 0; flex-direction: column; gap: 16px; }
     .process-log { min-height: 0; margin: 0; padding: 16px 18px; background: #fff; }
     .process-log-heading { padding-bottom: 9px; border-bottom: 1px solid #e9edf1; color: #3f4c5c; font-size: 0.82rem; font-weight: 700; }
-    .process-log-list { display: flex; flex-direction: column; min-height: 48px; max-height: 116px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; gap: 2px; font-size: 0.76rem; line-height: 1.45; }
+    .process-log-list { display: flex; flex-direction: column; min-height: 48px; margin: 8px 0 0; padding: 0; overflow: visible; list-style: none; gap: 2px; font-size: 0.76rem; line-height: 1.45; }
     .process-log-list li { padding: 2px; color: #536173; font-size: 0.76rem; line-height: 1.45; }
     .process-log-list li.error { color: #a94d46; }
     .process-log-list li.success { color: #3d755d; }
@@ -296,10 +295,27 @@
       .page-title h1 { font-size: 1.38rem; }
       .brand { flex: 1 1 auto; }
     }
+    html { overflow-y: auto; scrollbar-gutter: auto; }
+    body { min-height: 100vh; height: auto; }
+    .app-shell { width: min(1200px,100%); padding: 0 clamp(16px,3vw,28px) 32px; }
+    .page-main { min-width: 0; }
+    .container { width: 100%; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 20px; }
+    .process-log-list { max-height: none; overflow-y: visible; }
+    @media (max-width: 800px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .app-shell { padding: 0 16px 24px; }
+      .container { gap: 16px; }
+      .field-row { flex-wrap: wrap; }
+      .field-row > * { min-width: 0; }
+      .settings-panel { right: 0; width: min(285px,calc(100vw - 32px)); }
+    }
   </style>
+  <link rel="stylesheet" href="../tool-layout.css">
 </head>
 
-<body>
+<body class="tool-page has-floating-back">
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="招待リンクツールのトップ">

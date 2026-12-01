@@ -90,7 +90,6 @@
     footer { color:#7b8694; }
     @media (max-width:900px) { .app-shell { padding:0 24px 30px; } }
     @media (max-width:700px) { .app-shell { padding:0 12px 22px; } .guide-card { padding:22px; } }
-    html { overflow-y:scroll; scrollbar-gutter:stable both-edges; }
     .app-shell { min-height:100vh; display:flex; flex-direction:column; }
     main { flex:1; }
     footer { margin-top:auto; }
@@ -115,9 +114,18 @@
       .topic-tab { padding:10px; }
       .guide-card { min-height:0; }
     }
+    body { min-height:100vh; height:auto; }
+    .app-shell { width:min(1200px,100%); padding:0 clamp(16px,3vw,28px) 32px; }
+    .guide-layout { grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:20px; }
+    .topic-nav,.guide-content { min-width:0; }
+    @media (max-width:700px) {
+      .app-shell { padding:0 16px 24px; }
+      .guide-layout { grid-template-columns:1fr; gap:16px; }
+    }
   </style>
+  <link rel="stylesheet" href="../tool-layout.css">
 </head>
-<body>
+<body class="tool-page">
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="招待リンクツールのトップ">

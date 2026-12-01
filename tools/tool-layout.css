@@ -1,0 +1,79 @@
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+}
+
+body.tool-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body.tool-page.has-floating-back {
+  padding-bottom: 72px;
+}
+
+body.tool-page.single-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 72px;
+}
+
+body.tool-page.single-card > .card {
+  flex: 0 1 760px;
+  width: min(760px, 100%);
+  max-width: 760px;
+  max-height: none;
+  margin: 0 auto;
+  padding: 24px;
+  overflow: visible;
+}
+
+body.tool-page > .app-shell,
+body.tool-page > .container,
+body.tool-page > header .container,
+body.tool-page > main .container,
+body.tool-page > footer .container {
+  width: min(1120px, 100%);
+  min-width: 0;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: clamp(16px, 3vw, 28px);
+  padding-left: clamp(16px, 3vw, 28px);
+}
+
+body.tool-page > .app-shell {
+  padding-bottom: 32px;
+}
+
+body.tool-page.narrow-tool-layout > .max-w-2xl {
+  width: min(760px, 100%);
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+body.tool-page.narrow-tool-layout {
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 72px;
+}
+
+body.tool-page.single-card #channelListContainer {
+  max-height: none;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  body.tool-page.single-card {
+    padding: 16px 16px 72px;
+  }
+
+  body.tool-page.single-card > .card {
+    width: 100%;
+    padding: 16px;
+  }
+}

@@ -629,9 +629,23 @@
         align-items: flex-start;
       }
     }
+    html, body { min-height: 100%; height: auto; }
+    .container { width: min(1200px,100%); min-width: 0; padding: 0 clamp(16px,3vw,28px); }
+    .main-content { grid-template-columns: minmax(0,1fr) minmax(0,350px); gap: 20px; margin: clamp(24px,4vw,40px) 0; }
+    .tool-container,.info-panel { min-width: 0; }
+    .status-box { max-height: none; overflow: visible; overflow-wrap: anywhere; }
+    @media (max-width: 900px) {
+      .main-content { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .main-content { gap: 16px; margin: 22px 0; }
+      .tool-container,.info-panel { padding: 18px; }
+    }
   </style>
+  <link rel="stylesheet" href="../tool-layout.css">
 </head>
-<body>
+<body class="tool-page has-floating-back">
   <header>
     <div class="container">
       <div class="header-content">
