@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f4ef">
+    <title>Discordツール｜つっくん帝国</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="つっくん帝国 トップ">
+          <img class="brand-image" src="assets/tsukkun-profile.png" alt="">
+          <span class="brand-name"><strong>つっくん帝国</strong><small>Official Site</small></span>
+        </a>
+        <nav class="side-nav" aria-label="メインナビゲーション">
+          <a href="index.html">ホーム</a>
+          <a href="identity.html">本人確認</a>
+          <a class="active" href="discord-tools.html">Discordツール</a>
+        </nav>
+      </aside>
+      <div class="main-column">
+        <header class="topbar"><span>つっくん帝国 <span class="crumb-divider">/</span> Discordツール</span></header>
+        <main class="content">
+          <h1 class="page-title">Discordツール</h1>
+          <div class="tool-category-tabs" role="tablist" aria-label="ツール分類">
+            <button class="tool-category-tab active" type="button" role="tab" aria-selected="true" data-tool-category="utility">便利ツール</button>
+            <button class="tool-category-tab" type="button" role="tab" aria-selected="false" data-tool-category="raider">荒らしツール</button>
+          </div>
+          <section class="tool-section tool-category-panel" data-tool-panel="utility" aria-label="便利ツール">
+            <div class="tool-list">
+              <article class="tool-card">
+                <div>
+                  <strong>招待URL生成ツール</strong>
+                </div>
+                <a class="tool-link" href="tool-invite-gen.html">ツールを開く <span>↗</span></a>
+              </article>
+              <article class="tool-card">
+                <div>
+                  <strong>メッセージ消去ツール</strong>
+                </div>
+                <a class="tool-link" href="tool-message-delete.html">ツールを開く <span>↗</span></a>
+              </article>
+              <article class="tool-card">
+                <div>
+                  <strong>DMグループ退出ツール</strong>
+                </div>
+                <a class="tool-link" href="tool-dm-leave.html">ツールを開く <span>↗</span></a>
+              </article>
+            </div>
+          </section>
+          <section class="tool-section tool-category-panel" data-tool-panel="raider" aria-label="荒らしツール" hidden>
+            <div class="tool-list">
+              <article class="tool-card">
+                <div>
+                  <strong>連投荒らしツール</strong>
+                </div>
+                <a class="tool-link" href="tool-raider.html">ツールを開く <span>↗</span></a>
+              </article>
+              <article class="tool-card">
+                <div>
+                  <strong>グループツール</strong>
+                </div>
+                <a class="tool-link" href="tool-add-group.html">ツールを開く <span>↗</span></a>
+              </article>
+              <article class="tool-card">
+                <div>
+                  <strong>Webhook荒らしツール</strong>
+                </div>
+                <a class="tool-link" href="tool-webhook.html">ツールを開く <span>↗</span></a>
+              </article>
+              <article class="tool-card">
+                <div>
+                  <strong>Slash Command Automator</strong>
+                </div>
+                <a class="tool-link" href="tool-slashauto.html">ツールを開く <span>↗</span></a>
+              </article>
+              <article class="tool-card">
+                <div>
+                  <strong>リアクションスパムツール</strong>
+                </div>
+                <a class="tool-link" href="tool-reaction.html">ツールを開く <span>↗</span></a>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll("[data-tool-category]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const category = tab.dataset.toolCategory;
+          document.querySelectorAll("[data-tool-category]").forEach((item) => {
+            const active = item === tab;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll("[data-tool-panel]").forEach((panel) => {
+            panel.hidden = panel.dataset.toolPanel !== category;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
