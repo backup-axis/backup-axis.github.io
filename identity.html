@@ -14,7 +14,7 @@
       <aside class="sidebar">
         <a class="brand" href="index.html" aria-label="つっくん帝国 トップ">
           <img class="brand-image" src="assets/tsukkun-profile.png" alt="">
-          <span class="brand-name"><strong>つっくん帝国</strong><small>Official Site</small></span>
+          <span class="brand-name"><strong>つっくん帝国</strong><small>公式ポータル</small></span>
         </a>
         <nav class="side-nav" aria-label="メインナビゲーション">
           <a href="index.html">ホーム</a>
@@ -25,37 +25,66 @@
       <div class="main-column">
         <header class="topbar"><span>つっくん帝国 <span class="crumb-divider">/</span> 本人確認</span></header>
         <main class="content">
-          <h1 class="page-title">本人確認</h1>
-          <section id="current-state" class="current-state" aria-labelledby="current-state-title">
+          <div class="identity-heading">
+            <div>
+              <h1 class="page-title">本人確認</h1>
+              <p class="identity-lead">なりすましを見分けるための公式確認方法です。</p>
+            </div>
+          </div>
+          <section id="current-state" class="current-state" aria-label="対象サーバーの本人確認状態">
             <div class="current-state-heading">
-              <h2 id="current-state-title">現在の本人確認方法</h2>
+              <h2>確認方法</h2>
               <div class="state-actions">
                 <span id="server-state" class="state-badge" role="status">確認中</span>
                 <button id="refresh-widget" type="button">再確認</button>
               </div>
             </div>
             <div class="current-state-body">
-              <div>
-                <dl class="state-details">
-                  <div><dt>対象サーバー名</dt><dd id="current-server-name">—</dd></div>
-                  <div><dt>サーバーID</dt><dd id="current-server-id" class="server-id">—</dd></div>
-                  <div class="method-detail"><dt>本人確認方法</dt><dd id="current-method">確認中</dd></div>
-                </dl>
+              <div class="verification-guide">
+                <ol class="verification-steps" aria-label="本人確認の手順">
+                  <li><span class="verification-step-number">1</span><div><strong>対象サーバーに参加する</strong><small>右側の案内から公式コミュニティへ移動します。</small></div></li>
+                  <li><span class="verification-step-number">2</span><div><strong>相手のプロフィールを開く</strong><small>表示名やアイコンではなく、ロール欄を確認します。</small></div></li>
+                  <li><span class="verification-step-number">3</span><div><strong>「つっくん本人」ロールを確認する</strong><small>対象サーバーに付与されている場合のみ本人です。</small></div></li>
+                </ol>
+                <div class="role-proof" aria-label="本人ロールの表示例">
+                  <span class="role-proof-label">対象サーバーのロール</span>
+                  <span class="identity-role"><i aria-hidden="true"></i>つっくん本人</span>
+                </div>
                 <div id="widget-issue" class="widget-issue" hidden><p id="widget-issue-note"></p></div>
               </div>
               <div class="widget-frame">
-                <iframe src="https://discord.com/widget?id=1365037609373401250&amp;theme=dark" width="300" height="240" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="現在の本人確認サーバー" loading="lazy"></iframe>
+                <article id="discord-invite-card" class="discord-invite-card" aria-label="Discordサーバー招待">
+                  <div class="discord-invite-card-main">
+                    <img id="discord-invite-icon" class="discord-invite-icon" src="" alt="" hidden>
+                    <div class="discord-invite-info">
+                      <strong id="discord-invite-name">サーバー情報確認中</strong>
+                      <div class="discord-invite-counts">
+                        <span><i class="presence-dot online-dot" aria-hidden="true"></i><span id="discord-invite-presence">オンライン確認中</span></span>
+                        <span><i class="presence-dot offline-dot" aria-hidden="true"></i><span id="discord-invite-members">人数確認中</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <a id="discord-invite-button" class="discord-invite-button" href="#" aria-disabled="true">参加</a>
+                </article>
               </div>
             </div>
           </section>
           <section id="cautions" class="caution-section" aria-labelledby="cautions-title">
-            <h2 id="cautions-title">注意事項</h2>
-            <p class="caution-intro">本人確認が済むまで、以下を厳守してください。</p>
+            <h2 id="cautions-title">確認時の注意</h2>
+            <p class="caution-intro">確認できない状態では、本人だと判断しないでください。</p>
             <div class="caution-list">
-              <p><strong>ロールが確認できない場合は、理由を問わず本人ではなくなりすましとして扱ってください。</strong></p>
-              <p>表示名、アイコン、プロフィール、DM、通話、スクリーンショット、第三者の保証は本人確認の根拠になりません。</p>
-              <p>本人確認は、対象サーバーでロールを確認して行ってください。</p>
-              <p>ページは必ず公式案内から開いてください。</p>
+              <article>
+                <p>対象サーバーで「つっくん本人」ロールが表示されている場合だけ本人として扱ってください。</p>
+              </article>
+              <article>
+                <p>表示名やアイコン、DMの内容、通話中の発言、スクリーンショットだけでは本人かどうか判断できません。</p>
+              </article>
+              <article>
+                <p>本人確認にあわせて、パスワード・認証コード・個人情報を送らないでください。</p>
+              </article>
+              <article>
+                <p>このページは公式案内から開いたものか確認し、見覚えのない招待リンクや個別メッセージは利用しないでください。</p>
+              </article>
             </div>
           </section>
           <section id="fallback" class="fallback-section" aria-labelledby="fallback-title">
