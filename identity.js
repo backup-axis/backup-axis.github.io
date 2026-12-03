@@ -1,5 +1,5 @@
 const verificationConfig = {
-  currentServerId: "136503760937340125",
+  currentServerId: "1365037609373401250",
   currentInviteUrl: "",
   backupServerId: "1332096912966291496",
   backupInviteUrl: "",
