@@ -7,7 +7,7 @@
     <meta name="description" content="つっくん本人の現在の確認方法と案内">
     <title>本人確認｜つっくん帝国</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="identity.js" defer></script>
+    <script src="identity.js?v=20261203-7" defer></script>
   </head>
   <body>
     <div class="app-frame">
@@ -24,7 +24,7 @@
       </aside>
       <div class="main-column">
         <header class="topbar"><span>つっくん帝国 <span class="crumb-divider">/</span> 本人確認</span></header>
-        <main class="content">
+        <main class="content identity-content">
           <div class="identity-heading">
             <div>
               <h1 class="page-title">本人確認</h1>
@@ -69,29 +69,26 @@
               </div>
             </div>
           </section>
-          <section id="cautions" class="caution-section" aria-labelledby="cautions-title">
-            <h2 id="cautions-title">確認時の注意</h2>
-            <p class="caution-intro">確認できない状態では、本人だと判断しないでください。</p>
-            <div class="caution-list">
-              <article>
-                <p>対象サーバーで「つっくん本人」ロールが表示されている場合だけ本人として扱ってください。</p>
-              </article>
-              <article>
-                <p>表示名やアイコン、DMの内容、通話中の発言、スクリーンショットだけでは本人かどうか判断できません。</p>
-              </article>
-              <article>
-                <p>本人確認にあわせて、パスワード・認証コード・個人情報を送らないでください。</p>
-              </article>
-              <article>
-                <p>このページは公式案内から開いたものか確認し、見覚えのない招待リンクや個別メッセージは利用しないでください。</p>
+          <section id="fallback" class="fallback-section" aria-labelledby="fallback-title" hidden>
+            <h2 id="fallback-title">サーバーが使えない場合</h2>
+            <div class="fallback-copy">
+              <p>メインサーバーが使えない場合は、バックアップサーバーを利用してください。</p>
+            </div>
+            <div class="widget-frame fallback-widget">
+              <article class="discord-invite-card" aria-label="バックアップDiscordサーバー招待">
+                <div class="discord-invite-card-main">
+                  <img id="backup-discord-invite-icon" class="discord-invite-icon" src="" alt="" hidden>
+                  <div class="discord-invite-info">
+                    <strong id="backup-discord-invite-name">サーバー名確認中</strong>
+                    <div class="discord-invite-counts">
+                      <span><i class="presence-dot online-dot" aria-hidden="true"></i><span id="backup-discord-invite-presence">オンライン確認中</span></span>
+                      <span><i class="presence-dot offline-dot" aria-hidden="true"></i><span id="backup-discord-invite-members">人数確認中</span></span>
+                    </div>
+                  </div>
+                </div>
+                <a id="backup-server" class="discord-invite-button" href="#" target="_blank" rel="noopener noreferrer">参加</a>
               </article>
             </div>
-          </section>
-          <section id="fallback" class="fallback-section" aria-labelledby="fallback-title">
-            <h2 id="fallback-title">サーバーが使えない場合</h2>
-            <p>現在のサーバーが使えない場合は、バックアップサーバーに参加してください。</p>
-            <p>バックアップサーバーも使えなくなった場合は、新しい本人確認方法をこのサイトに掲載します。</p>
-            <a id="backup-server" class="backup-link" href="https://discord.gg/am73aarrJP" target="_blank" rel="noopener noreferrer">バックアップサーバーに参加 <span aria-hidden="true">↗</span></a>
           </section>
         </main>
       </div>

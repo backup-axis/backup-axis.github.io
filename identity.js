@@ -1,153 +1,162 @@
 const verificationConfig = {
-  currentServerId: "1365037609373401250",
+  currentServerId: "136503760937340125",
   currentInviteUrl: "",
-  backupServerUrl: "https://discord.gg/am73aarrJP",
-  fallbackMethod: ""
+  backupServerId: "1332096912966291496",
+  backupInviteUrl: "",
 };
 const byId = (id) => document.getElementById(id);
-const backupLink = byId("backup-server");
-if (backupLink && verificationConfig.backupServerUrl.trim()) backupLink.href = verificationConfig.backupServerUrl;
 
-function showServerState(state, label, method, issue) {
+async function loadServerCard(serverId, prefix, inviteConfigKey) {
+  const isPrimary = !prefix;
+  const joinLink = byId(prefix ? "backup-server" : "discord-invite-button");
+  const name = byId(prefix + "discord-invite-name");
+  const members = byId(prefix + "discord-invite-members");
+  const presence = byId(prefix + "discord-invite-presence");
+  const icon = byId(prefix + "discord-invite-icon");
+  const refreshButton = byId("refresh-widget");
+  if (isPrimary) {
+    byId("fallback").hidden = true;
+    showServerState("pending", "確認中", "");
+    refreshButton.disabled = true;
+    refreshButton.textContent = "確認中";
+    refreshButton.setAttribute("aria-busy", "true");
+  }
+  verificationConfig[inviteConfigKey] = "";
+  joinLink.href = "#";
+  joinLink.removeAttribute("target");
+  joinLink.removeAttribute("rel");
+  joinLink.setAttribute("aria-disabled", "true");
+  joinLink.textContent = "参加";
+  name.textContent = "サーバー名確認中";
+  members.textContent = "人数確認中";
+  presence.textContent = "オンライン確認中";
+  icon.hidden = true;
+  icon.removeAttribute("src");
+  try {
+    const response = await Promise.race([
+      fetch(
+        "https://discord.com/api/guilds/" + encodeURIComponent(serverId) + "/widget.json?check=" + Date.now(),
+        { cache: "no-store" }
+      ),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("widget timeout")), 8000))
+    ]);
+    if (response.status === 429) {
+      name.textContent = "レート制限中";
+      members.textContent = "取得できません";
+      presence.textContent = "取得できません";
+      if (isPrimary) {
+        byId("discord-invite-card").hidden = true;
+        showServerState("rate-limited", "429 レート制限中", "時間をおいて再確認してください。");
+      }
+      return;
+    }
+    if (response.status === 404) {
+      name.textContent = "ウィジェット無効";
+      members.textContent = "情報なし";
+      presence.textContent = "情報なし";
+      if (isPrimary) {
+        byId("discord-invite-card").hidden = true;
+        showServerState("unavailable", "ウィジェット無効", "メインサーバーのウィジェットが無効、またはサーバーが存在しません。バックアップサーバーを表示します。");
+        byId("fallback").hidden = false;
+        await loadServerCard(verificationConfig.backupServerId, "backup-", "backupInviteUrl");
+      }
+      return;
+    }
+    if (!response.ok) throw new Error(`widget request failed: ${response.status}`);
+    const widget = await response.json();
+    if (String(widget.id) !== String(serverId)) throw new Error("widget server ID mismatch");
+    const serverName = typeof widget.name === "string" && widget.name.trim()
+      ? widget.name.trim()
+      : "サーバー名不明";
+    let presenceText = Array.isArray(widget.members)
+      ? `オンライン${widget.members.length.toLocaleString("ja-JP")}人`
+      : "オンライン不明";
+    let memberText = "人数不明";
+    let iconSrc = "";
+    let countIssue = "";
+    if (typeof widget.instant_invite === "string" && widget.instant_invite.trim()) {
+      verificationConfig[inviteConfigKey] = widget.instant_invite.trim();
+      joinLink.href = verificationConfig[inviteConfigKey];
+      joinLink.target = "_blank";
+      joinLink.rel = "noopener noreferrer";
+      joinLink.removeAttribute("aria-disabled");
+      const inviteCode = verificationConfig[inviteConfigKey].split("/").filter(Boolean).pop();
+      try {
+        const inviteResponse = await fetch(
+          "https://discord.com/api/v10/invites/" + encodeURIComponent(inviteCode) + "?with_counts=true&check=" + Date.now(),
+          { cache: "no-store" }
+        );
+        if (inviteResponse.status === 429) {
+          memberText = "取得制限中";
+          countIssue = "人数情報の取得が429で制限されています。時間をおいて再確認してください。";
+        } else if (inviteResponse.ok) {
+          const invite = await inviteResponse.json();
+          const memberCount = Number(invite.approximate_member_count);
+          const onlineCount = Number(invite.approximate_presence_count);
+          if (Number.isFinite(memberCount)) memberText = `${memberCount.toLocaleString("ja-JP")}人`;
+          if (Number.isFinite(onlineCount)) presenceText = `オンライン${onlineCount.toLocaleString("ja-JP")}人`;
+          const guild = invite.guild;
+          if (guild && typeof guild.icon === "string" && guild.icon) {
+            iconSrc = "https://cdn.discordapp.com/icons/" + guild.id + "/" + guild.icon + ".png";
+          }
+        } else {
+          memberText = "取得できません";
+          countIssue = `人数情報を取得できませんでした（HTTP ${inviteResponse.status}）。`;
+        }
+      } catch {
+        memberText = "取得できません";
+        countIssue = "人数情報を取得できませんでした。";
+      }
+    }
+    name.textContent = serverName;
+    members.textContent = memberText;
+    presence.textContent = presenceText;
+    icon.hidden = !iconSrc;
+    if (iconSrc) icon.src = iconSrc;
+    if (isPrimary) {
+      byId("discord-invite-card").hidden = false;
+      byId("fallback").hidden = true;
+      showServerState("live", "ウィジェット応答あり", countIssue);
+    }
+  } catch {
+    name.textContent = "情報を取得できません";
+    members.textContent = "取得できません";
+    presence.textContent = "取得できません";
+    if (isPrimary) {
+      showServerState(
+        "unavailable",
+        "応答を確認できません（429の可能性）",
+        "DiscordからHTTPステータスを読み取れませんでした。429などのレート制限、または通信エラーの可能性があります。時間をおいて再確認してください。"
+      );
+    } else {
+      joinLink.href = "#";
+      joinLink.removeAttribute("target");
+      joinLink.removeAttribute("rel");
+      joinLink.setAttribute("aria-disabled", "true");
+    }
+  } finally {
+    if (isPrimary) {
+      refreshButton.disabled = false;
+      refreshButton.removeAttribute("aria-busy");
+      refreshButton.textContent = "再確認";
+    }
+  }
+}
+
+function showServerState(state, label, issue) {
   const badge = byId("server-state");
   badge.textContent = label;
   badge.classList.toggle("is-live", state === "live");
   badge.classList.toggle("is-unavailable", state === "unavailable");
+  badge.classList.toggle("is-rate-limited", state === "rate-limited");
   const issueElement = byId("widget-issue");
   if (issueElement) {
     byId("widget-issue-note").textContent = issue;
     issueElement.hidden = !issue;
   }
 }
-async function loadServerName() {
-  const joinLink = byId("discord-invite-button");
-  byId("discord-invite-name").textContent = "サーバー名確認中";
-  byId("discord-invite-members").textContent = "人数確認中";
-  byId("discord-invite-presence").textContent = "オンライン確認中";
-  joinLink.href = "#";
-  joinLink.removeAttribute("target");
-  joinLink.removeAttribute("rel");
-  joinLink.setAttribute("aria-disabled", "true");
-  joinLink.textContent = "参加";
-  verificationConfig.currentInviteUrl = "";
-  const icon = byId("discord-invite-icon");
-  icon.hidden = true;
-  icon.removeAttribute("src");
-  try {
-    const response = await fetch(
-      "https://discord.com/api/guilds/" + encodeURIComponent(verificationConfig.currentServerId) + "/widget.json?check=" + Date.now(),
-      { cache: "no-store" }
-    );
-    if (!response.ok) throw new Error("widget server name unavailable");
-    const widget = await response.json();
-    const serverName = typeof widget.name === "string" && widget.name.trim()
-      ? widget.name.trim()
-      : "サーバー名不明";
-    if (typeof widget.instant_invite === "string" && widget.instant_invite.trim()) {
-      verificationConfig.currentInviteUrl = widget.instant_invite.trim();
-      if (joinLink) {
-        joinLink.href = verificationConfig.currentInviteUrl;
-        joinLink.target = "_blank";
-        joinLink.rel = "noopener noreferrer";
-        joinLink.removeAttribute("aria-disabled");
-        joinLink.textContent = "参加";
-      }
-    } else {
-      verificationConfig.currentInviteUrl = "";
-      joinLink.href = "#";
-      joinLink.removeAttribute("target");
-      joinLink.removeAttribute("rel");
-      joinLink.setAttribute("aria-disabled", "true");
-      joinLink.textContent = "招待なし";
-    }
-    const widgetPresence = Array.isArray(widget.members)
-      ? widget.members.length
-      : null;
-    await loadServerCounts(serverName, widgetPresence);
-  } catch {
-    byId("discord-invite-name").textContent = "サーバー名不明";
-    byId("discord-invite-members").textContent = "人数不明";
-    byId("discord-invite-presence").textContent = "オンライン不明";
-    byId("discord-invite-card").hidden = false;
-    verificationConfig.currentInviteUrl = "";
-    joinLink.href = "#";
-    joinLink.removeAttribute("target");
-    joinLink.removeAttribute("rel");
-    joinLink.setAttribute("aria-disabled", "true");
-  }
-}
-async function loadServerCounts(serverName, widgetPresence) {
-  const memberCount = byId("discord-invite-members");
-  const presenceCount = byId("discord-invite-presence");
-  if (!verificationConfig.currentInviteUrl) {
-    byId("discord-invite-name").textContent = serverName;
-    memberCount.textContent = "人数不明";
-    presenceCount.textContent = Number.isFinite(widgetPresence)
-      ? `オンライン${widgetPresence.toLocaleString("ja-JP")}人`
-      : "オンライン不明";
-    return;
-  }
-
-  try {
-    const inviteCode = verificationConfig.currentInviteUrl.split("/").filter(Boolean).pop();
-    const response = await fetch(
-      "https://discord.com/api/v10/invites/" + encodeURIComponent(inviteCode) + "?with_counts=true",
-      { cache: "no-store" }
-    );
-    if (!response.ok) throw new Error("invite counts unavailable");
-    const invite = await response.json();
-    const members = Number(invite.approximate_member_count);
-    const online = Number(invite.approximate_presence_count);
-    const memberText = Number.isFinite(members) ? `${members.toLocaleString("ja-JP")}人` : "人数不明";
-    const presenceText = Number.isFinite(online) ? `オンライン${online.toLocaleString("ja-JP")}人` : "オンライン不明";
-    const guild = invite.guild;
-    let iconSrc = "";
-    if (guild && typeof guild.icon === "string" && guild.icon) {
-      iconSrc = "https://cdn.discordapp.com/icons/" + guild.id + "/" + guild.icon + ".png";
-    }
-
-    byId("discord-invite-name").textContent = serverName;
-    memberCount.textContent = memberText;
-    presenceCount.textContent = presenceText;
-    const icon = byId("discord-invite-icon");
-    icon.hidden = !iconSrc;
-    if (iconSrc) icon.src = iconSrc;
-  } catch {
-    byId("discord-invite-name").textContent = serverName;
-    memberCount.textContent = "人数不明";
-    presenceCount.textContent = "オンライン不明";
-  }
-}
-function checkWidgetImage() {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    const timeoutId = setTimeout(() => reject(new Error("widget image timeout")), 8000);
-    image.onload = () => { clearTimeout(timeoutId); resolve(); };
-    image.onerror = () => { clearTimeout(timeoutId); reject(new Error("widget image unavailable")); };
-    image.src = "https://discord.com/api/guilds/" + encodeURIComponent(verificationConfig.currentServerId) + "/widget.png?style=shield&check=" + Date.now();
-  });
-}
-async function checkCurrentServer() {
-  const button = byId("refresh-widget");
-  button.disabled = true;
-  button.textContent = "確認中";
-  button.setAttribute("aria-busy", "true");
-  byId("widget-issue").hidden = true;
-  byId("server-state").textContent = "確認中";
-  try {
-    await checkWidgetImage();
-    showServerState("live","サーバー稼働中","対象サーバーで「つっくん本人」ロールが付与されていること","");
-  } catch {
-    showServerState("unavailable","確認できません",verificationConfig.fallbackMethod.trim() || "バックアップサーバーで案内を確認してください。","削除、ウィジェット停止、または通信障害の可能性があります。");
-  } finally {
-    button.disabled = false;
-    button.removeAttribute("aria-busy");
-    button.textContent = "再確認";
-  }
-}
 byId("refresh-widget").addEventListener("click", () => {
-  loadServerName();
-  checkCurrentServer();
+  loadServerCard(verificationConfig.currentServerId, "", "currentInviteUrl");
 });
 const joinLink = byId("discord-invite-button");
 if (joinLink) {
@@ -155,5 +164,10 @@ if (joinLink) {
     if (joinLink.getAttribute("aria-disabled") === "true") event.preventDefault();
   });
 }
-loadServerName();
-checkCurrentServer();
+const backupJoinLink = byId("backup-server");
+if (backupJoinLink) {
+  backupJoinLink.addEventListener("click", (event) => {
+    if (backupJoinLink.getAttribute("aria-disabled") === "true") event.preventDefault();
+  });
+}
+loadServerCard(verificationConfig.currentServerId, "", "currentInviteUrl");
