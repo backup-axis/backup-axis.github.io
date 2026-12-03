@@ -88,18 +88,32 @@
       </div>
     </div>
     <script>
-      document.querySelectorAll("[data-tool-category]").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const category = tab.dataset.toolCategory;
-          document.querySelectorAll("[data-tool-category]").forEach((item) => {
-            const active = item === tab;
-            item.classList.toggle("active", active);
-            item.setAttribute("aria-selected", String(active));
-          });
-          document.querySelectorAll("[data-tool-panel]").forEach((panel) => {
-            panel.hidden = panel.dataset.toolPanel !== category;
-          });
+      const categoryTabs = [...document.querySelectorAll("[data-tool-category]")];
+      const categoryPanels = [...document.querySelectorAll("[data-tool-panel]")];
+      const categoryStorageKey = "discord-tools-category";
+
+      function selectCategory(category) {
+        const selectedTab = categoryTabs.find((tab) => tab.dataset.toolCategory === category);
+        if (!selectedTab) return;
+
+        categoryTabs.forEach((tab) => {
+          const active = tab === selectedTab;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", String(active));
         });
+        categoryPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.toolPanel !== category;
+        });
+        sessionStorage.setItem(categoryStorageKey, category);
+      }
+
+      const savedCategory = sessionStorage.getItem(categoryStorageKey);
+      selectCategory(categoryTabs.some((tab) => tab.dataset.toolCategory === savedCategory)
+        ? savedCategory
+        : "utility");
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener("click", () => selectCategory(tab.dataset.toolCategory));
       });
     </script>
   </body>

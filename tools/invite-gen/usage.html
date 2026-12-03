@@ -55,7 +55,7 @@
       .app-shell { padding:0 14px 22px; }
       .topbar { min-height:62px; flex-wrap:wrap; gap:8px; padding:8px 0; }
       .brand { flex:1; }
-      .main-nav { order:3; width:100%; }
+      .main-nav { order:3; width:100%; flex:0 0 100%; }
       .main-nav a { flex:1; text-align:center; }
       main { padding-top:22px; }
       .page-heading { margin-bottom:18px; }
@@ -160,7 +160,7 @@
           <div class="article-body">
             <p>生成ツールの画面で、操作に使うトークンとチャンネルIDを入力します。チャンネルIDには、招待を作成する対象のチャンネルを指定してください。</p>
             <h3>必要なアクセス権</h3>
-            <p>管理者権限を前提に作られています</p>
+            <p>実行する操作に必要なDiscordの権限が必要です。権限が不足している場合は、処理ログにエラーが表示されます。</p>
           </div>
         </article>
 
@@ -168,7 +168,7 @@
           <header class="article-heading"><span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M10 13.7a4 4 0 0 0 5.7 0l2-2a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10.3a4 4 0 0 0-5.7 0l-2 2A4 4 0 0 0 12 18l1.2-1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><h2>招待リンクを生成する</h2><p>指定したチャンネルに新しい招待を作成します。</p></div></header>
           <div class="article-body">
             <p>トークンとチャンネルIDを入力し、「生成するリンク数」に必要な数を指定して「招待リンクを生成」を押します。</p>
-            <p>進行状況は処理ログに表示され、生成されたリンクは右側の一覧に追加されます。トークン欄の目のアイコンで表示と非表示を切り替えられます。</p>
+            <p>進行状況は「処理ログ」に表示され、生成されたリンクは「生成されたリンク」の一覧に追加されます。トークン欄の目のアイコンで表示と非表示を切り替えられます。</p>
             <aside class="callout">処理中に止めたい場合は「生成を停止」を押してください。停止前に作成済みのリンクは一覧に残ります。</aside>
           </div>
         </article>
@@ -177,7 +177,7 @@
           <header class="article-heading"><span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2>招待リンクを削除する</h2><p>残したいリンクを指定する方法と、すべて削除する方法があります。</p></div></header>
           <div class="article-body">
             <h3>指定したリンク以外を削除</h3>
-            <p>生成ツールの「残す招待コード」欄に、残したい招待コードまたは招待URLを1行に1件ずつ入力し、「指定したリンク以外を削除」を押します。</p>
+            <p>生成ツールの「残す招待コード（改行で複数可能）」欄に、残したい招待コードまたは招待URLを1行に1件ずつ入力し、「指定したリンク以外を削除」を押します。</p>
 
             <h3>すべて削除</h3>
             <p>生成ツールの「サーバーの招待をすべて削除する」を開き、確認欄に <code>全削除</code> と入力します。入力が一致すると削除ボタンが有効になります。</p>
@@ -191,16 +191,16 @@
           <div class="article-body">
             <p>チャンネルID欄の内容を確認してから「チャンネル再作成」を押します。現在のチャンネルを削除した後、新しいチャンネルを作成します。</p>
             <p>新しいチャンネルIDは入力欄に反映されます。</p>
-            <aside class="callout warning">元のチャンネルは削除されます。チャンネル名や権限設定など必要な情報を事前に控えてください。</aside>
+            <aside class="callout warning">元のチャンネルを削除して新しいチャンネルの作成を試みます。作成に失敗しても元のチャンネルは戻せません。メッセージ、チャンネル名、トピック、チャンネル固有の権限設定は引き継がれないため、実行前に必要な情報を控えてください。</aside>
           </div>
         </article>
 
         <article class="guide-card" id="guide-storage" role="tabpanel" aria-labelledby="topic-storage" data-guide="storage" hidden>
           <header class="article-heading"><span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5zM8 8h8M8 12h5m-5 4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2>生成リンクの保存と一覧</h2><p>ブラウザーへの保存と、画面上の一覧を管理します。</p></div></header>
           <div class="article-body">
-            <p>設定の自動保存を有効にすると、生成リンクがブラウザーに保存され、次回アクセス時に一覧を復元します。</p>
-            <p>自動保存を無効にすると、保存済みの一覧データは削除されます。すでに開いている画面の一覧はそのまま表示されます。</p>
-            <aside class="callout">「一覧をクリア」は画面に表示する生成リンクだけを消します。Discordサーバー上の招待リンクは削除しません。</aside>
+            <p>「設定」を開き、「生成リンクをこのブラウザーに保存」を有効にすると、生成リンクがブラウザーに保存され、次回アクセス時に一覧を復元します。</p>
+            <p>この設定を無効にすると、ブラウザーに保存済みの生成リンクが削除されます。すでに開いている画面の一覧はそのまま表示されます。</p>
+            <aside class="callout">「一覧をクリア」は画面内の生成リンク一覧と、ブラウザーに保存された一覧データを消去します。Discordサーバー上の招待リンクは削除しません。</aside>
           </div>
         </article>
 

@@ -6,21 +6,21 @@ const verificationConfig = {
 };
 const byId = (id) => document.getElementById(id);
 
-async function loadServerCard(serverId, prefix, inviteConfigKey) {
-  const isPrimary = !prefix;
-  const joinLink = byId(prefix ? "backup-server" : "discord-invite-button");
-  const name = byId(prefix + "discord-invite-name");
-  const members = byId(prefix + "discord-invite-members");
-  const presence = byId(prefix + "discord-invite-presence");
-  const icon = byId(prefix + "discord-invite-icon");
+async function loadServerCard(serverId, inviteConfigKey, isBackup = false) {
+  const joinLink = byId("discord-invite-button");
+  const name = byId("discord-invite-name");
+  const members = byId("discord-invite-members");
+  const presence = byId("discord-invite-presence");
+  const icon = byId("discord-invite-icon");
+  const card = byId("discord-invite-card");
   const refreshButton = byId("refresh-widget");
-  if (isPrimary) {
-    byId("fallback").hidden = true;
+  if (!isBackup) {
     showServerState("pending", "確認中", "");
     refreshButton.disabled = true;
     refreshButton.textContent = "確認中";
     refreshButton.setAttribute("aria-busy", "true");
   }
+  card.hidden = false;
   verificationConfig[inviteConfigKey] = "";
   joinLink.href = "#";
   joinLink.removeAttribute("target");
@@ -35,7 +35,7 @@ async function loadServerCard(serverId, prefix, inviteConfigKey) {
   try {
     const response = await Promise.race([
       fetch(
-        "https://discord.com/api/guilds/" + encodeURIComponent(serverId) + "/widget.json?check=" + Date.now(),
+        "https://discord.com/api/guilds/" + encodeURIComponent(serverId) + "/widget.json",
         { cache: "no-store" }
       ),
       new Promise((_, reject) => setTimeout(() => reject(new Error("widget timeout")), 8000))
@@ -44,9 +44,8 @@ async function loadServerCard(serverId, prefix, inviteConfigKey) {
       name.textContent = "レート制限中";
       members.textContent = "取得できません";
       presence.textContent = "取得できません";
-      if (isPrimary) {
-        byId("discord-invite-card").hidden = true;
-        showServerState("rate-limited", "429 レート制限中", "時間をおいて再確認してください。");
+      if (!isBackup) {
+        showServerState("unavailable", "確認出来ませんでした", "時間をおいて再確認してください。");
       }
       return;
     }
@@ -54,11 +53,9 @@ async function loadServerCard(serverId, prefix, inviteConfigKey) {
       name.textContent = "ウィジェット無効";
       members.textContent = "情報なし";
       presence.textContent = "情報なし";
-      if (isPrimary) {
-        byId("discord-invite-card").hidden = true;
-        showServerState("unavailable", "ウィジェット無効", "メインサーバーのウィジェットが無効、またはサーバーが存在しません。バックアップサーバーを表示します。");
-        byId("fallback").hidden = false;
-        await loadServerCard(verificationConfig.backupServerId, "backup-", "backupInviteUrl");
+      if (!isBackup) {
+        showServerState("unavailable", "無効", "メインサーバーのウィジェットが無効、またはサーバーが存在しません。バックアップサーバーを表示しています。");
+        await loadServerCard(verificationConfig.backupServerId, "backupInviteUrl", true);
       }
       return;
     }
@@ -83,12 +80,12 @@ async function loadServerCard(serverId, prefix, inviteConfigKey) {
       const inviteCode = verificationConfig[inviteConfigKey].split("/").filter(Boolean).pop();
       try {
         const inviteResponse = await fetch(
-          "https://discord.com/api/v10/invites/" + encodeURIComponent(inviteCode) + "?with_counts=true&check=" + Date.now(),
+          "https://discord.com/api/v10/invites/" + encodeURIComponent(inviteCode) + "?with_counts=true",
           { cache: "no-store" }
         );
         if (inviteResponse.status === 429) {
           memberText = "取得制限中";
-          countIssue = "人数情報の取得が429で制限されています。時間をおいて再確認してください。";
+          countIssue = "人数情報を確認出来ませんでした。時間をおいて再確認してください。";
         } else if (inviteResponse.ok) {
           const invite = await inviteResponse.json();
           const memberCount = Number(invite.approximate_member_count);
@@ -113,20 +110,18 @@ async function loadServerCard(serverId, prefix, inviteConfigKey) {
     presence.textContent = presenceText;
     icon.hidden = !iconSrc;
     if (iconSrc) icon.src = iconSrc;
-    if (isPrimary) {
-      byId("discord-invite-card").hidden = false;
-      byId("fallback").hidden = true;
-      showServerState("live", "ウィジェット応答あり", countIssue);
+    if (!isBackup) {
+      showServerState("live", "サーバー稼働中", countIssue);
     }
   } catch {
     name.textContent = "情報を取得できません";
     members.textContent = "取得できません";
     presence.textContent = "取得できません";
-    if (isPrimary) {
+    if (!isBackup) {
       showServerState(
         "unavailable",
-        "応答を確認できません（429の可能性）",
-        "DiscordからHTTPステータスを読み取れませんでした。429などのレート制限、または通信エラーの可能性があります。時間をおいて再確認してください。"
+        "確認出来ませんでした",
+        "時間をおいて再確認してください。"
       );
     } else {
       joinLink.href = "#";
@@ -135,7 +130,7 @@ async function loadServerCard(serverId, prefix, inviteConfigKey) {
       joinLink.setAttribute("aria-disabled", "true");
     }
   } finally {
-    if (isPrimary) {
+    if (!isBackup) {
       refreshButton.disabled = false;
       refreshButton.removeAttribute("aria-busy");
       refreshButton.textContent = "再確認";
@@ -148,7 +143,6 @@ function showServerState(state, label, issue) {
   badge.textContent = label;
   badge.classList.toggle("is-live", state === "live");
   badge.classList.toggle("is-unavailable", state === "unavailable");
-  badge.classList.toggle("is-rate-limited", state === "rate-limited");
   const issueElement = byId("widget-issue");
   if (issueElement) {
     byId("widget-issue-note").textContent = issue;
@@ -156,7 +150,7 @@ function showServerState(state, label, issue) {
   }
 }
 byId("refresh-widget").addEventListener("click", () => {
-  loadServerCard(verificationConfig.currentServerId, "", "currentInviteUrl");
+  loadServerCard(verificationConfig.currentServerId, "currentInviteUrl");
 });
 const joinLink = byId("discord-invite-button");
 if (joinLink) {
@@ -164,10 +158,4 @@ if (joinLink) {
     if (joinLink.getAttribute("aria-disabled") === "true") event.preventDefault();
   });
 }
-const backupJoinLink = byId("backup-server");
-if (backupJoinLink) {
-  backupJoinLink.addEventListener("click", (event) => {
-    if (backupJoinLink.getAttribute("aria-disabled") === "true") event.preventDefault();
-  });
-}
-loadServerCard(verificationConfig.currentServerId, "", "currentInviteUrl");
+loadServerCard(verificationConfig.currentServerId, "currentInviteUrl");

@@ -1,8 +1,18 @@
+:root {
+  --page-gutter: clamp(16px, 3vw, 28px);
+  --page-bottom-space: 24px;
+}
+
 html {
   min-height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: auto;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body.tool-page {
@@ -14,14 +24,14 @@ body.tool-page {
 }
 
 body.tool-page.has-floating-back {
-  padding-bottom: 72px;
+  padding-bottom: calc(var(--page-bottom-space) + 48px);
 }
 
 body.tool-page.single-card {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 72px;
+  padding: var(--page-gutter) var(--page-gutter) calc(var(--page-bottom-space) + 48px);
 }
 
 body.tool-page.single-card > .card {
@@ -43,12 +53,27 @@ body.tool-page > footer .container {
   min-width: 0;
   margin-right: auto;
   margin-left: auto;
-  padding-right: clamp(16px, 3vw, 28px);
-  padding-left: clamp(16px, 3vw, 28px);
+  padding-right: var(--page-gutter);
+  padding-left: var(--page-gutter);
 }
 
 body.tool-page > .app-shell {
-  padding-bottom: 32px;
+  padding-bottom: var(--page-bottom-space);
+}
+
+body.tool-page > .app-shell > .topbar {
+  gap: 38px;
+}
+
+body.tool-page > .app-shell > .topbar .main-nav {
+  gap: 8px;
+}
+
+body.tool-page > .app-shell > .topbar .main-nav a {
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 0.98rem;
+  line-height: 1.2;
 }
 
 body.tool-page.narrow-tool-layout > .max-w-2xl {
@@ -59,7 +84,7 @@ body.tool-page.narrow-tool-layout > .max-w-2xl {
 }
 
 body.tool-page.narrow-tool-layout {
-  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 72px;
+  padding: var(--page-gutter) var(--page-gutter) calc(var(--page-bottom-space) + 48px);
 }
 
 body.tool-page.single-card #channelListContainer {
@@ -69,11 +94,43 @@ body.tool-page.single-card #channelListContainer {
 
 @media (max-width: 600px) {
   body.tool-page.single-card {
-    padding: 16px 16px 72px;
+    padding: var(--page-gutter) var(--page-gutter) calc(var(--page-bottom-space) + 48px);
   }
 
   body.tool-page.single-card > .card {
     width: 100%;
     padding: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  body.tool-page > .app-shell > .topbar {
+    min-height: 62px;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  body.tool-page > .app-shell > .topbar .main-nav {
+    order: 3;
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  body.tool-page > .app-shell > .topbar .main-nav a {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --page-gutter: 12px;
   }
 }
