@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3f4ef">
-    <meta name="description" content="つっくん本人の現在の確認方法と案内">
-    <title>本人確認｜つっくん帝国</title>
-    <link rel="stylesheet" href="styles.css?v=20261203-4">
-    <script src="identity.js?v=20261203-12" defer></script>
+    <meta name="description" content="つっくん帝国の公式Discordサーバー一覧">
+    <title>公式Discord｜つっくん帝国</title>
+    <link rel="stylesheet" href="styles.css?v=20261206-6">
+    <script src="identity.js?v=20261206-9" defer></script>
   </head>
   <body>
     <div class="app-frame">
@@ -18,55 +18,42 @@
         </a>
         <nav class="side-nav" aria-label="メインナビゲーション">
           <a href="index.html">ホーム</a>
-          <a class="active" href="identity.html">本人確認</a>
+          <a class="active" href="identity.html" aria-current="page">公式Discord</a>
           <a href="discord-tools.html">Discordツール</a>
         </nav>
       </aside>
       <div class="main-column">
-        <header class="topbar"><span>つっくん帝国 <span class="crumb-divider">/</span> 本人確認</span></header>
+        <header class="topbar"><span>つっくん帝国 <span class="crumb-divider">/</span> 公式Discord</span></header>
         <main class="content identity-content">
           <div class="identity-heading">
             <div>
-              <h1 class="page-title">本人確認</h1>
-              <p class="identity-lead">なりすましを見分けるための公式確認方法です。</p>
+              <h1 class="page-title">公式Discord</h1>
+              <p class="identity-lead">つっくん帝国の公式Discordサーバーはこちらから参加できます。</p>
             </div>
           </div>
-          <section id="current-state" class="current-state" aria-label="対象サーバーの本人確認状態">
+          <section id="current-state" class="current-state" aria-label="公式Discordサーバー">
             <div class="current-state-heading">
-              <h2>確認方法</h2>
+              <h2>サーバー情報</h2>
               <div class="state-actions">
                 <span id="server-state" class="state-badge" role="status">確認中</span>
                 <button id="refresh-widget" type="button">再確認</button>
               </div>
             </div>
-            <div class="current-state-body">
-              <div class="verification-guide">
-                <ol class="verification-steps" aria-label="本人確認の手順">
-                  <li><span class="verification-step-number">1</span><div><strong>対象サーバーに参加する</strong><small>右側の案内から公式コミュニティへ移動します。</small></div></li>
-                  <li><span class="verification-step-number">2</span><div><strong>相手のプロフィールを開く</strong><small>表示名やアイコンではなく、ロール欄を確認します。</small></div></li>
-                  <li><span class="verification-step-number">3</span><div><strong>「つっくん本人」ロールを確認する</strong><small>対象サーバーに付与されている場合のみ本人です。</small></div></li>
-                </ol>
-                <div class="role-proof" aria-label="本人ロールの表示例">
-                  <span class="role-proof-label">対象サーバーのロール</span>
-                  <span class="identity-role"><i aria-hidden="true"></i>つっくん本人</span>
-                </div>
-                <div id="widget-issue" class="widget-issue" hidden><p id="widget-issue-note"></p></div>
-              </div>
-              <div class="widget-frame">
-                <article id="discord-invite-card" class="discord-invite-card" aria-label="Discordサーバー招待">
-                  <div class="discord-invite-card-main">
-                    <img id="discord-invite-icon" class="discord-invite-icon" src="" alt="" hidden>
-                    <div class="discord-invite-info">
-                      <strong id="discord-invite-name">サーバー名確認中</strong>
-                      <div class="discord-invite-counts">
-                        <span><i class="presence-dot online-dot" aria-hidden="true"></i><span id="discord-invite-presence">オンライン確認中</span></span>
-                        <span><i class="presence-dot offline-dot" aria-hidden="true"></i><span id="discord-invite-members">人数確認中</span></span>
-                      </div>
+            <div class="widget-frame">
+              <article id="discord-invite-card" class="discord-invite-card" aria-label="Discordサーバー招待">
+                <div class="discord-invite-card-main">
+                  <img id="discord-invite-icon" class="discord-invite-icon" src="" alt="" hidden>
+                  <div class="discord-invite-info">
+                    <strong id="discord-invite-name">サーバー名確認中</strong>
+                    <div class="discord-invite-counts">
+                      <span><i class="presence-dot online-dot" aria-hidden="true"></i><span id="discord-invite-presence">オンライン確認中</span></span>
+                      <span><i class="presence-dot offline-dot" aria-hidden="true"></i><span id="discord-invite-members">人数確認中</span></span>
                     </div>
                   </div>
-                  <a id="discord-invite-button" class="discord-invite-button" href="#" aria-disabled="true">参加</a>
-                </article>
-              </div>
+                </div>
+                <a id="discord-invite-button" class="discord-invite-button" href="#" aria-disabled="true">参加</a>
+              </article>
+              <div id="widget-issue" class="widget-issue" hidden><p id="widget-issue-note"></p></div>
             </div>
           </section>
         </main>
